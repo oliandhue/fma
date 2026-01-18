@@ -148,60 +148,7 @@
   <!-- 6. Pause / Divider -->
   <div class="section-divider-editorial"></div>
 
-  <!-- 7. Explore More Projects (Reusing existing Card Logic) -->
-  <div class="explore-more-editorial container">
-    <h3 class="explore-title">Explore More Projects</h3>
 
-    <!-- Existing wrapper class to trigger fetchCMSData or similar logic if applicable, 
-         though fetchCMSData targets 'worksContainer' on index. 
-         We might need to duplicate the list logic or rely on the INDEX page's logic if it was shared. 
-         The previous file had a .w-dyn-list here. I will re-add the structure so if JS targets it, it works. 
-         But typically the detail page "Related Projects" is either static or needs its own JS. 
-         The user said "Reuse the existing parallax hover interaction". 
-         I will recreate the container that 'initGsapParallax' expects.
-    -->
-    <div class="wrok-card-wrapper">
-      <div class="w-dyn-list">
-        <div role="list" class="w-dyn-items grid-2-col-editorial">
-          <!-- 
-                    NOTE: The previous page seemingly used a Webflow Dynamic List wrapper. 
-                    Since we are in a static HTML file that uses JS to populate content (like 'fetchCMSData' for index),
-                    does logic exist to populate "Related Projects"? 
-                    Looking at 'js/webflow.js', 'fetchCMSData' runs if 'worksContainer' exists. 
-                    I should add 'id="works-container"' or class 'works-container' if that was the trigger.
-                    Step 780 showed: if (worksContainer) await fetchCMSData...
-                    worksContainer was: document.querySelector('[data-cms-collection="works"]');
-                    So I should add data-cms-collection="works" to this container to auto-populate it!
-                 -->
-          <div data-cms-collection="works" class="work-wrapper-container">
-            <!-- The fetchCMSData function expects specific structure to CLONE. 
-                         I must provide the TEMPLATE for the card here for the JS to clone. 
-                    -->
-            <div role="listitem" class="w-dyn-item">
-              <a href="#" class="work-wrapper w-inline-block">
-                <div class="work-title-wrapper">
-                  <div class="work-title">Project Name</div>
-                  <div class="work-title hide">—</div>
-                  <div class="work-title light-text">Category</div>
-                </div>
-                <div class="project-card-thumbnail-wrapper">
-                  <img src="images/68022ab71504ac81d459a6bf_thumb__ascent.webp" loading="lazy" alt=""
-                    class="wrok-primay-photo">
-                  <img src="images/6804d4f08d47b543c1ad87da_thumb__ascent--secondary.webp" loading="lazy" alt=""
-                    class="wrok-primay-photo second-photo">
-                </div>
-                <img src="images/680231e4b0be9f8cb4abbb90_bg__ascent.webp" loading="lazy" alt="" class="work-bg">
-              </a>
-            </div>
-            <!-- End Template -->
-          </div>
-        </div>
-        <div class="w-dyn-empty" style="display:none">
-          <div>No items found.</div>
-        </div>
-      </div>
-    </div>
-  </div>
   <div class="footer">
     <div class="container">
       <div class="grid-2-column reverse">
@@ -280,6 +227,7 @@
   <script src="https://cdn.prod.website-files.com/gsap/3.14.2/gsap.min.js" type="text/javascript"></script>
   <script src="https://cdn.prod.website-files.com/gsap/3.14.2/SplitText.min.js" type="text/javascript"></script>
   <script src="https://cdn.prod.website-files.com/gsap/3.14.2/ScrollTrigger.min.js" type="text/javascript"></script>
+  <script src="js/project-detail.js" type="text/javascript"></script>
 </body>
 
 </html>

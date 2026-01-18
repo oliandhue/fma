@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', function () {
             "category": "Residential",
             "year": "2024",
             "description": "Nestled in the lush landscapes of Wayanad, this farm stay is designed to blur the boundaries between the built environment and nature.",
-            "image_main": "images/Work/wayanad farm/4.png"
+            "image_main": "images/Work/Hospitality/wayanad farm/4.png"
         },
         {
             "id": "kodaikanal-weekend-home",
@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', function () {
             "category": "Residential",
             "year": "2023",
             "description": "Perched on a misty hillside in Kodaikanal, this weekend retreat is an exercise in verticality and view-framing.",
-            "image_main": "images/Work/kodaikanal weekend home/Scene 1.png"
+            "image_main": "images/Work/Hospitality/kodaikanal weekend home/Scene 1.png"
         },
         {
             "id": "house-of-movement",
@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', function () {
             "category": "Residential",
             "year": "2022",
             "description": "Designed for a pair of artists, the House of Movement features fluid spaces that encourage circulation and interaction.",
-            "image_main": "images/Work/residential/house of movement/12.png"
+            "image_main": "images/Work/Residential/house of movement/9_upscale.png"
         },
         {
             "id": "house-of-saheer",
@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', function () {
             "category": "Residential",
             "year": "2023",
             "description": "A contemporary interpretation of traditional courtyard living organized around a central green space.",
-            "image_main": "images/Work/residential/house of saheer/1.png"
+            "image_main": "images/Work/Residential/house of saheer/1.png"
         },
         {
             "id": "villa-calma",
@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', function () {
             "category": "Residential",
             "year": "2025",
             "description": "True to its name, Villa Calma emphasizes serenity through minimalist design and monochromatic palettes.",
-            "image_main": "images/Work/residential/villa calma/1.png"
+            "image_main": "images/Work/Residential/villa calma/1.png"
         },
         {
             "id": "house-in-bangalore",
@@ -50,7 +50,7 @@ document.addEventListener('DOMContentLoaded', function () {
             "category": "Residential",
             "year": "2021",
             "description": "Navigating a tight urban plot, this residence in Bangalore maximize volume and vertical connectivity.",
-            "image_main": "images/Work/house in bangalore/1.png"
+            "image_main": "images/Work/Interior/house in bangalore/1.png"
         },
         {
             "id": "ayurvedic-clinic",
@@ -58,7 +58,15 @@ document.addEventListener('DOMContentLoaded', function () {
             "category": "Commercial",
             "year": "2024",
             "description": "A healing space that embodies the principles of Ayurveda, using natural materials and earthy tones.",
-            "image_main": "images/Work/ayurvedic clinic/exterior 1.png"
+            "image_main": "images/Work/Commercial/ayurvedic clinic/exterior 1.png"
+        },
+        {
+            "id": "community-centre",
+            "title": "Community Centre",
+            "category": "Commercial",
+            "year": "2024",
+            "description": "A vibrant public space designed to foster social interaction and community engagement through open, flexible architecture.",
+            "image_main": "images/Work/Commercial/community centre/4.png"
         },
         {
             "id": "competition-italy",
@@ -66,7 +74,7 @@ document.addEventListener('DOMContentLoaded', function () {
             "category": "Concept",
             "year": "2020",
             "description": "Our entry for the Italian Design Competition explores the intersection of historic preservation and modern intervention.",
-            "image_main": "images/Work/competition italy/1.png"
+            "image_main": "images/Work/Others/competition italy/1.png"
         },
         {
             "id": "madurai-masjid",
@@ -74,7 +82,15 @@ document.addEventListener('DOMContentLoaded', function () {
             "category": "Spiritual",
             "year": "2025",
             "description": "A contemporary mosque design that pays homage to traditional Islamic geometry while embracing modern construction techniques.",
-            "image_main": "images/Work/madurai masjid/Scene 1.png"
+            "image_main": "images/Work/Others/madurai masjid/Scene 1.png"
+        },
+        {
+            "id": "oasis-competition",
+            "title": "Oasis Competition",
+            "category": "Competition",
+            "year": "2023",
+            "description": "A visionary proposal for a desert oasis, integrating sustainable water management with leisure and habitation.",
+            "image_main": "images/Work/Others/oasis competition/1.jpg"
         }
     ];
 

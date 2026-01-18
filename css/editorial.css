@@ -1,111 +1,110 @@
-/* --- Editorial Redesign for Project Details --- */
+/* --- Premium Editorial Design System --- */
 
 :root {
-    --editorial-bg: #111111;
-    --editorial-text: #ffffff;
-    --editorial-accent: #333333;
-    --hero-overlay-start: rgba(0, 0, 0, 0);
-    --hero-overlay-end: rgba(0, 0, 0, 0.8);
-    /* Slightly darker gradient for contrast */
+    --bg-color: #050505;
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.75);
+    --accent-color: #ffffff;
+    --overlay-gradient: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.5) 50%, rgba(0, 0, 0, 0) 100%);
 }
 
 body {
-    background-color: var(--editorial-bg);
-    color: var(--editorial-text);
-    transition: background-color 1s ease;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    margin: 0;
 }
 
-/* 1. Project Hero */
+/* 1. Immersive Hero */
 .project-hero-editorial {
     position: relative;
-    width: 100vw;
-    height: 90vh;
+    width: 100%;
+    height: 100vh;
     overflow: hidden;
-    margin-bottom: 8rem;
-    opacity: 0;
-    /* JS fade in */
-    transform: scale(1.05);
-    /* JS scale down */
+    display: flex;
+    align-items: flex-end;
+}
+
+.hero-image-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 120%;
+    z-index: 0;
+    will-change: transform;
+    pointer-events: none;
 }
 
 .hero-image-full {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center;
-    will-change: transform;
+    transform: scale(1.1);
 }
 
-/* Visibility Fix: Gradient Scrim */
 .hero-overlay-minimal {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    padding: 6rem 4rem 4rem;
+    position: relative;
     z-index: 2;
-    background: linear-gradient(to top, var(--hero-overlay-end), var(--hero-overlay-start));
-    color: white;
-    transform: translateY(20px);
-    opacity: 0;
-    /* JS slide up */
+    width: 100%;
+    padding: 6rem 5% 4rem;
+    background: var(--overlay-gradient);
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+    align-items: end;
+}
+
+.hero-header-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
 }
 
 .hero-title-editorial {
     font-family: 'Playfair Display', serif;
-    font-size: 5rem;
-    font-weight: 400;
-    margin-bottom: 0.75rem;
-    line-height: 1;
-    letter-spacing: -0.02em;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    font-size: 6.5rem;
+    line-height: 0.9;
+    font-weight: 500;
+    margin: 0;
+    color: var(--text-primary);
 }
 
-.hero-meta-editorial {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.9rem;
+.hero-meta-wrapper {
+    display: flex;
+    gap: 2rem;
+    font-size: 0.85rem;
     text-transform: uppercase;
     letter-spacing: 0.15em;
-    opacity: 0.9;
-    font-weight: 500;
-}
-
-/* 2. Project Intro */
-.project-intro-editorial {
-    margin-bottom: 10rem;
-    max-width: 1400px;
-    padding: 0 4rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
     opacity: 0;
-    /* JS reveal */
-    transform: translateY(20px);
 }
 
-.intro-grid-editorial {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    gap: 8rem;
-    align-items: start;
+.hero-desc-wrapper {
+    max-width: 600px;
+    padding-bottom: 0.5rem;
+    opacity: 0;
 }
 
-.intro-text-editorial {
-    font-family: 'Inter', sans-serif;
-    font-size: 1.35rem;
-    line-height: 1.6;
+.hero-desc-text {
+    font-size: 1.25rem;
+    line-height: 1.5;
     font-weight: 300;
-    color: var(--editorial-text);
+    color: rgba(255, 255, 255, 0.95);
+    margin-bottom: 2rem;
 }
 
-.project-facts-editorial {
-    list-style: none;
-    padding: 0;
+.hero-facts-row {
     display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    border-left: 1px solid var(--editorial-accent);
-    padding-left: 2rem;
+    gap: 4rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    padding-top: 1.5rem;
 }
 
-.project-facts-editorial li {
+.fact-item {
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
@@ -114,8 +113,8 @@ body {
 .fact-label {
     font-size: 0.75rem;
     text-transform: uppercase;
-    color: #888;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.1em;
+    color: var(--text-secondary);
 }
 
 .fact-value {
@@ -123,257 +122,159 @@ body {
     font-weight: 500;
 }
 
-/* 3. Immersive Gallery */
+/* 2. Smart Grid Layouts (Filling the Void) */
 .project-gallery-editorial {
-    margin-bottom: 10rem;
-    padding: 0 4rem;
-}
-
-.gallery-grid-editorial {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
-}
-
-/* Editorial Logic */
-.gallery-grid-editorial .photo-wrapper:nth-child(3n+1) {
-    grid-column: span 2;
-}
-
-.gallery-grid-editorial .photo-wrapper {
-    overflow: hidden;
-    position: relative;
-    opacity: 0;
-    /* JS scroll reveal */
-    transform: translateY(40px);
-}
-
-.gallery-grid-editorial .photo-wrapper img {
     width: 100%;
-    height: auto;
-    display: block;
-    transition: transform 0.8s cubic-bezier(0.2, 1, 0.3, 1), box-shadow 0.5s ease;
-    will-change: transform;
-}
-
-/* Hover Interaction: Micro-Lift */
-.gallery-grid-editorial .photo-wrapper:hover img {
-    transform: scale(1.02);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
-    /* Soft shadow */
-}
-
-/* 4. Narrative */
-.project-narrative-editorial {
-    margin-bottom: 10rem;
     display: flex;
+    flex-direction: column;
+}
+
+.gallery-section-wrapper {
+    width: 100%;
+    /* Reduced min-height to avoid excessive vertical gaps */
+    min-height: 80vh;
+    padding: 6rem 5%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    box-sizing: border-box;
     justify-content: center;
-    opacity: 0;
-    /* JS reveal */
-    transform: translateY(20px);
+    /* Default center for split */
 }
 
-.narrative-content-editorial {
-    max-width: 680px;
-    text-align: center;
-}
-
-.narrative-title {
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    margin-bottom: 2.5rem;
-    letter-spacing: 0.1em;
-    color: #888;
-}
-
-.narrative-text {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.75rem;
-    line-height: 1.5;
-    color: var(--editorial-text);
-}
-
-/* 5. Secondary Image / Parallax */
-.secondary-image-editorial {
-    width: 100%;
-    height: 85vh;
-    overflow: hidden;
-    position: relative;
-    margin-bottom: 8rem;
-}
-
-.secondary-image-wrapper {
-    width: 100%;
-    height: 120%;
-    position: absolute;
-    top: -10%;
-    will-change: transform;
-}
-
-.secondary-image-parallax {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-/* 6. Divider */
-.section-divider-editorial {
-    height: 1px;
-    background: var(--editorial-accent);
-    /* Will adapt color */
-    margin: 0 4rem 8rem;
-    opacity: 0.6;
-}
-
-/* 7. Explore More */
-.explore-more-editorial {
-    padding: 0 4rem;
-    margin-bottom: 8rem;
-    opacity: 0;
-    /* JS reveal */
-}
-
-.explore-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 2rem;
-    margin-bottom: 4rem;
-    font-weight: 400;
-}
-
-.grid-2-col-editorial {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
-}
-
-/* Mobile Responsiveness */
-@media (max-width: 768px) {
-    .hero-title-editorial {
-        font-size: 3rem;
-    }
-
-    .intro-grid-editorial {
-        grid-template-columns: 1fr;
-        gap: 3rem;
-    }
-
-    .project-facts-editorial {
-        border-left: none;
-        padding-left: 0;
-        border-top: 1px solid var(--editorial-accent);
-        padding-top: 2rem;
-    }
-
-    .project-gallery-editorial,
-    .explore-more-editorial,
-    .project-intro-editorial {
-        padding: 0 1.5rem;
-    }
-
-    .hero-overlay-minimal {
-        padding: 4rem 1.5rem 2rem;
-    }
-
-    .gallery-grid-editorial .photo-wrapper {
-        grid-column: span 2 !important;
-    }
-
-    .grid-2-col-editorial {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* --- New Editorial Layout System --- */
-
-html,
-body {
-    overflow-x: hidden;
-    max-width: 100vw;
-    background-color: var(--editorial-bg);
-}
-
-.editorial-section {
-    width: 100%;
-    padding: 6rem 4rem;
-    /* Breathable padding */
-    position: relative;
-    /* Background color will be set dynamically via style attribute */
-}
-
-@media (max-width: 768px) {
-    .editorial-section {
-        padding: 4rem 1.5rem;
-    }
-}
-
-.layout-full {
-    width: 100%;
-    margin-bottom: 2rem;
-}
-
-.layout-full img {
-    width: 100%;
-    height: auto;
-    max-height: 90vh;
-    /* Don't be taller than viewport */
-    object-fit: cover;
-    display: block;
-}
-
+/* A. Split Layout (2 Columns) - Fills width */
 .layout-split {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: center;
+    gap: 2rem;
+    /* Consistent gap */
+    align-items: stretch;
+}
+
+/* B. Full Layout - Cinematic */
+.layout-full {
+    padding: 0;
+    /* Full bleed */
+    min-height: 100vh;
+}
+
+.layout-full .photo-card {
+    max-width: 100%;
     width: 100%;
+    height: 100vh;
 }
 
-@media (max-width: 768px) {
-    .layout-split {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-    }
+/* Base Photo Card */
+.photo-card {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    opacity: 0;
 }
 
-.layout-split img {
+.photo-card img {
     width: 100%;
     height: 100%;
-    min-height: 400px;
+    /* Fill container */
     object-fit: cover;
     display: block;
+    transition: transform 1.5s cubic-bezier(0.2, 1, 0.3, 1);
 }
 
-.layout-center {
-    display: flex;
-    justify-content: center;
-    width: 100%;
-    padding: 2rem 0;
-}
-
-.layout-center img {
-    max-width: 80%;
-    height: auto;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
-}
-
-@media (max-width: 768px) {
-    .layout-center img {
-        max-width: 100%;
-    }
-}
-
-.editorial-image-container {
+/* Hover Content */
+.card-hover-info {
+    position: absolute;
+    bottom: 2rem;
+    left: 2rem;
+    z-index: 10;
+    mix-blend-mode: difference;
     opacity: 0;
-    /* JS reveal */
-    transform: translateY(30px);
-    transition: opacity 1s ease, transform 1s ease;
+    transform: translateY(20px);
+    transition: all 0.4s ease;
+    pointer-events: none;
 }
 
-.reveal-visible {
+.hover-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: white;
+    font-weight: 600;
+}
+
+.photo-card:hover .card-hover-info {
     opacity: 1;
     transform: translateY(0);
 }
 
-.spacer-large {
-    height: 8rem;
+.photo-card:hover img {
+    transform: scale(1.04);
+}
+
+/* 3. Narrative Moment */
+.project-narrative-editorial {
+    padding: 12rem 5%;
+    text-align: center;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.narrative-title {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--text-secondary);
+    margin-bottom: 3rem;
+    display: inline-block;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 0.5rem;
+}
+
+.narrative-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    line-height: 1.25;
+    color: var(--text-primary);
+}
+
+/* 4. Footer Divider */
+.section-divider-editorial {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 0 5% 4rem;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+    .hero-title-editorial {
+        font-size: 3.5rem;
+    }
+
+    .hero-overlay-minimal {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .layout-split {
+        grid-template-columns: 1fr;
+        /* Stack on mobile */
+        gap: 4rem;
+        padding: 4rem 1.5rem;
+    }
+
+    .gallery-section-wrapper {
+        min-height: auto;
+        padding: 4rem 1.5rem;
+    }
+
+    .layout-full {
+        height: auto;
+        min-height: 50vh;
+    }
+
+    .layout-full .photo-card {
+        height: 60vh;
+    }
 }
