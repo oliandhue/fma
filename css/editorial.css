@@ -1,0 +1,379 @@
+/* --- Editorial Redesign for Project Details --- */
+
+:root {
+    --editorial-bg: #111111;
+    --editorial-text: #ffffff;
+    --editorial-accent: #333333;
+    --hero-overlay-start: rgba(0, 0, 0, 0);
+    --hero-overlay-end: rgba(0, 0, 0, 0.8);
+    /* Slightly darker gradient for contrast */
+}
+
+body {
+    background-color: var(--editorial-bg);
+    color: var(--editorial-text);
+    transition: background-color 1s ease;
+}
+
+/* 1. Project Hero */
+.project-hero-editorial {
+    position: relative;
+    width: 100vw;
+    height: 90vh;
+    overflow: hidden;
+    margin-bottom: 8rem;
+    opacity: 0;
+    /* JS fade in */
+    transform: scale(1.05);
+    /* JS scale down */
+}
+
+.hero-image-full {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    will-change: transform;
+}
+
+/* Visibility Fix: Gradient Scrim */
+.hero-overlay-minimal {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 6rem 4rem 4rem;
+    z-index: 2;
+    background: linear-gradient(to top, var(--hero-overlay-end), var(--hero-overlay-start));
+    color: white;
+    transform: translateY(20px);
+    opacity: 0;
+    /* JS slide up */
+}
+
+.hero-title-editorial {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 400;
+    margin-bottom: 0.75rem;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.hero-meta-editorial {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    opacity: 0.9;
+    font-weight: 500;
+}
+
+/* 2. Project Intro */
+.project-intro-editorial {
+    margin-bottom: 10rem;
+    max-width: 1400px;
+    padding: 0 4rem;
+    opacity: 0;
+    /* JS reveal */
+    transform: translateY(20px);
+}
+
+.intro-grid-editorial {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 8rem;
+    align-items: start;
+}
+
+.intro-text-editorial {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.35rem;
+    line-height: 1.6;
+    font-weight: 300;
+    color: var(--editorial-text);
+}
+
+.project-facts-editorial {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    border-left: 1px solid var(--editorial-accent);
+    padding-left: 2rem;
+}
+
+.project-facts-editorial li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.fact-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #888;
+    letter-spacing: 0.05em;
+}
+
+.fact-value {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+/* 3. Immersive Gallery */
+.project-gallery-editorial {
+    margin-bottom: 10rem;
+    padding: 0 4rem;
+}
+
+.gallery-grid-editorial {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+/* Editorial Logic */
+.gallery-grid-editorial .photo-wrapper:nth-child(3n+1) {
+    grid-column: span 2;
+}
+
+.gallery-grid-editorial .photo-wrapper {
+    overflow: hidden;
+    position: relative;
+    opacity: 0;
+    /* JS scroll reveal */
+    transform: translateY(40px);
+}
+
+.gallery-grid-editorial .photo-wrapper img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.8s cubic-bezier(0.2, 1, 0.3, 1), box-shadow 0.5s ease;
+    will-change: transform;
+}
+
+/* Hover Interaction: Micro-Lift */
+.gallery-grid-editorial .photo-wrapper:hover img {
+    transform: scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    /* Soft shadow */
+}
+
+/* 4. Narrative */
+.project-narrative-editorial {
+    margin-bottom: 10rem;
+    display: flex;
+    justify-content: center;
+    opacity: 0;
+    /* JS reveal */
+    transform: translateY(20px);
+}
+
+.narrative-content-editorial {
+    max-width: 680px;
+    text-align: center;
+}
+
+.narrative-title {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.1em;
+    color: #888;
+}
+
+.narrative-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.75rem;
+    line-height: 1.5;
+    color: var(--editorial-text);
+}
+
+/* 5. Secondary Image / Parallax */
+.secondary-image-editorial {
+    width: 100%;
+    height: 85vh;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 8rem;
+}
+
+.secondary-image-wrapper {
+    width: 100%;
+    height: 120%;
+    position: absolute;
+    top: -10%;
+    will-change: transform;
+}
+
+.secondary-image-parallax {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 6. Divider */
+.section-divider-editorial {
+    height: 1px;
+    background: var(--editorial-accent);
+    /* Will adapt color */
+    margin: 0 4rem 8rem;
+    opacity: 0.6;
+}
+
+/* 7. Explore More */
+.explore-more-editorial {
+    padding: 0 4rem;
+    margin-bottom: 8rem;
+    opacity: 0;
+    /* JS reveal */
+}
+
+.explore-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    margin-bottom: 4rem;
+    font-weight: 400;
+}
+
+.grid-2-col-editorial {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .hero-title-editorial {
+        font-size: 3rem;
+    }
+
+    .intro-grid-editorial {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .project-facts-editorial {
+        border-left: none;
+        padding-left: 0;
+        border-top: 1px solid var(--editorial-accent);
+        padding-top: 2rem;
+    }
+
+    .project-gallery-editorial,
+    .explore-more-editorial,
+    .project-intro-editorial {
+        padding: 0 1.5rem;
+    }
+
+    .hero-overlay-minimal {
+        padding: 4rem 1.5rem 2rem;
+    }
+
+    .gallery-grid-editorial .photo-wrapper {
+        grid-column: span 2 !important;
+    }
+
+    .grid-2-col-editorial {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- New Editorial Layout System --- */
+
+html,
+body {
+    overflow-x: hidden;
+    max-width: 100vw;
+    background-color: var(--editorial-bg);
+}
+
+.editorial-section {
+    width: 100%;
+    padding: 6rem 4rem;
+    /* Breathable padding */
+    position: relative;
+    /* Background color will be set dynamically via style attribute */
+}
+
+@media (max-width: 768px) {
+    .editorial-section {
+        padding: 4rem 1.5rem;
+    }
+}
+
+.layout-full {
+    width: 100%;
+    margin-bottom: 2rem;
+}
+
+.layout-full img {
+    width: 100%;
+    height: auto;
+    max-height: 90vh;
+    /* Don't be taller than viewport */
+    object-fit: cover;
+    display: block;
+}
+
+.layout-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .layout-split {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}
+
+.layout-split img {
+    width: 100%;
+    height: 100%;
+    min-height: 400px;
+    object-fit: cover;
+    display: block;
+}
+
+.layout-center {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: 2rem 0;
+}
+
+.layout-center img {
+    max-width: 80%;
+    height: auto;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 768px) {
+    .layout-center img {
+        max-width: 100%;
+    }
+}
+
+.editorial-image-container {
+    opacity: 0;
+    /* JS reveal */
+    transform: translateY(30px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.spacer-large {
+    height: 8rem;
+}
